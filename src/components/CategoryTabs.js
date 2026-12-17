@@ -2,12 +2,14 @@ import { asset, el } from "../lib/dom.js";
 import { animate, transition } from "../lib/motion.js";
 import { createRail } from "../lib/rail.js";
 
+// Red variant: the red top-nav icons from the "Red" Figma frames. Unselected icons sit
+// on a grey tile; the selected one drops its tile and shows the larger filled icon.
 const TABS = [
-  { label: "All", icon: "tab-all.svg", iconV5: "tab5-all-outline.svg", filled: "tab5-all-filled.svg" },
-  { label: "Prepaid", icon: "tab-prepaid.svg", filled: "tab5-prepaid-filled.svg" },
-  { label: "Postpaid", icon: "tab-postpaid.svg", ribbon: "Unlimited", ribbonV5: "Priority" },
-  { label: "Wi-Fi", icon: "tab-wifi.svg" },
-  { label: "Digital TV", icon: "tab-dtv.svg" },
+  { label: "All", icon: "red-tab-all.svg", filled: "red-tab-all-sel.svg" },
+  { label: "Prepaid", icon: "red-tab-prepaid.svg", filled: "red-tab-prepaid-sel.svg" },
+  { label: "Postpaid", icon: "red-tab-postpaid.svg", ribbon: "Priority", ribbonV5: "Priority" },
+  { label: "Wi-Fi", icon: "red-tab-wifi.svg" },
+  { label: "Roaming", icon: "red-tab-roaming.svg" },
 ];
 
 // V5 draws the selected tab as a folder-tab outline whose base line runs the width of
@@ -49,7 +51,7 @@ export function CategoryTabs() {
             <stop stop-color="#fff" /><stop offset="1" stop-color="#FDD9D9" />
           </linearGradient>
           <linearGradient id="tab5-fill-blue" x1="0" y1="0" x2="0" y2="112.7" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#fff" /><stop offset="0.6" stop-color="#fff" /><stop offset="0.8" stop-color="#F7FBFC" /><stop offset="1" stop-color="#F1F8FB" />
+            <stop stop-color="#fff" /><stop offset="1" stop-color="#F0F4F9" />
           </linearGradient>
           ${boxLine("tab5-line-red", "#FB5C74", "#FA233B")}
           ${boxLine("tab5-line-blue", "#9CBFF6", "#9CBFF6")}
@@ -66,7 +68,7 @@ export function CategoryTabs() {
               <span class="category-tab__selected">${selectedLayers}</span>
               ${
                 tab.ribbon
-                  ? `<img class="category-tab__ribbon" src="${asset("tab-postpaid-ribbon.svg")}" alt="" />
+                  ? `<img class="category-tab__ribbon" src="${asset("red-tab-postpaid-ribbon.svg")}" alt="" />
                      <span class="category-tab__ribbon-text">${tab.ribbon}</span>
                      <span class="category-tab__ribbon-text category-tab__ribbon-text--v5">${tab.ribbonV5}</span>`
                   : ""

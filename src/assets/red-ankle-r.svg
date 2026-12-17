@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="23" height="20" viewBox="0 0 23 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Right Ankle">
+<path id="Lid" d="M19 0L14 6H23L19 0Z" fill="#FFD5D7"/>
+<path id="Rectangle 3" d="M4.07398e-05 0H19L8.30572 15.6435C6.84707 17.7772 6.11775 18.8441 5.02254 19.422C3.92732 20 2.61825 20 0.000107795 20L4.07398e-05 0Z" fill="url(#paint0_linear_0_217)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_217" x1="9.50004" y1="0" x2="9.50004" y2="20" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FC5252"/>
+<stop offset="1" stop-color="#E32121"/>
+</linearGradient>
+</defs>
+</svg>

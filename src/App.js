@@ -155,6 +155,12 @@ export function App() {
   const navBar = bottomNav.querySelector(".bottom-nav__bar");
   const shrinksNav = () => screen.dataset.variant === "4";
   let navAway = false;
+  // Red variant: both switch options use V5's top nav and pages; they differ only in
+  // the home page's state (the default NBA, or the special NBA's Claim Rewards hero).
+  function setHomeState(option) {
+    screen.dataset.home = option === "2" ? "nba" : "default";
+    setVariant("5");
+  }
   function setVariant(variant) {
     screen.dataset.variant = variant;
     // V5 spaces the category tabs differently and starts the page a little higher.
@@ -212,7 +218,7 @@ export function App() {
   // glass surfaces on the header, tabs and bottom nav (chrome.css); V4 is V1 with a
   // bottom nav that shrinks in place instead of hiding; V5 has the new top nav, whose
   // selected tab is a folder-tab shape, and on scroll keeps only the titles, as V2 does.
-  stage.append(VariantSwitch({ onChange: setVariant }));
+  stage.append(VariantSwitch({ onChange: setHomeState }));
 
   revealOnScroll(page);
   enablePressFeedback(screen);

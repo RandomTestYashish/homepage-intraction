@@ -1,22 +1,19 @@
 import { el } from "../lib/dom.js";
 
+// Red variant: two states of the home page, both built on V5's top nav. V1 is the
+// default home with the "Data Alert" NBA; V2 is the special-NBA home with Claim Rewards.
 const ALL_VARIANTS = [
-  { id: "1", name: "V1", text: "Top nav small icons" },
-  { id: "2", name: "V2", text: "Top nav only titles" },
-  { id: "3", name: "V3", text: "Glass effect" },
-  { id: "4", name: "V4", text: "Bottom nav shrinks" },
-  { id: "5", name: "V5", text: "New top nav" },
+  { id: "1", name: "V1", text: "Default" },
+  { id: "2", name: "V2", text: "Special NBA" },
 ];
-// Only V1 and V5 are published. The other versions stay in the code but are not offered
-// here and cannot be opened with `?v=`.
-const PUBLISHED = ["1", "5"];
+const PUBLISHED = ["1", "2"];
 const VARIANTS = ALL_VARIANTS.filter((variant) => PUBLISHED.includes(variant.id));
 
 /**
  * Preview control for switching between versions of the prototype. The choice
  * lives in the URL (`?v=2`), so a link opens on the same version. On desktop it
  * is a labelled list beside the phone; on phones CSS turns it into a small pill
- * floating at the right edge that shows only "V1 / V2 / V3 / V4 / V5".
+ * floating at the right edge that shows only "V1 / V2".
  */
 export function VariantSwitch({ onChange }) {
   const params = new URLSearchParams(location.search);

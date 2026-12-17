@@ -1,0 +1,153 @@
+/*
+ * Red variant ("Red" Figma page): V5's top nav and pages with the red top-nav icons,
+ * in two home states set on the screen as data-home:
+ *   default – the "Data Alert" NBA on a grey band, and a blue tab shape on "All"
+ *   nba     – the special NBA: the Claim Rewards hero, and the red tab shape on "All"
+ * Spacing mirrors the Figma frames' y positions.
+ */
+
+/* ---------- Top nav ---------- */
+/* Unselected tiles are Bluegrey-100; the last one (Roaming) is Bluegrey-50 in the frame */
+[data-variant="5"] .category-tab__tile {
+  background-color: #e6e9ef;
+}
+
+[data-variant="5"] .category-tab[data-tab="4"] .category-tab__tile {
+  background-color: var(--color-surface-subtle);
+}
+
+/* The selected label is a dark grey-to-black gradient */
+[data-variant="5"] .category-tab__label span:last-child {
+  background: linear-gradient(to bottom, #666, #000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Default state: "All" uses the blue shape too, so it runs into the grey NBA band */
+[data-home="default"] .category-tabs[data-tone="red"] .category-tabs__box [data-tone="red"] {
+  opacity: 0;
+}
+
+[data-home="default"] .category-tabs[data-tone="red"] .category-tabs__box [data-tone="blue"] {
+  opacity: 1;
+}
+
+/* ---------- Which hero the All page opens with ---------- */
+[data-home="default"] .page[data-view="all"] > .claim5,
+[data-home="nba"] .page[data-view="all"] > .nba5 {
+  display: none;
+}
+
+[data-home="default"] .page[data-view="all"] > .reco5 {
+  margin-top: 29.5px; /* the title sits 29.5px under the grey band */
+}
+
+/* ---------- Data Alert NBA ---------- */
+.nba5 {
+  height: 286px;
+  margin-top: -1px; /* the grey starts just under the tab shape's base line */
+  padding: 29.5px var(--gutter) 0;
+  background: var(--color-surface-subtle);
+}
+
+.nba5__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  width: 343px;
+  height: 174px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  filter: var(--shadow-card);
+}
+
+.nba5__tag {
+  font-size: var(--fs-12);
+  line-height: var(--lh-14);
+}
+
+.nba5__tag img {
+  width: 23px;
+  height: 20px;
+}
+
+.nba5__number {
+  color: var(--color-text-title);
+}
+
+.nba5__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--fs-14);
+  text-align: center;
+}
+
+.nba5__title {
+  font-weight: 700;
+  line-height: var(--lh-16);
+}
+
+.nba5__body {
+  font-weight: 500;
+  line-height: var(--lh-20);
+  color: var(--color-text-title);
+}
+
+.nba5__meter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 311px;
+}
+
+.nba5__track {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-border-card);
+}
+
+.nba5__track span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--used) * 100%);
+  border-radius: inherit;
+  background: linear-gradient(to bottom, var(--color-accent-start), var(--color-accent-stop));
+  transform-origin: 0 50%;
+  animation: nba5-fill 900ms var(--ease-out) 200ms backwards;
+}
+
+/* The bar fills up to its level each time the Default home is shown */
+@keyframes nba5-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.nba5__hints {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-12);
+  font-weight: 600;
+  line-height: var(--lh-18);
+  color: var(--color-text-caption);
+}
+
+.nba5__actions .btn--ghost {
+  color: #5e718d;
+}
+
+.nba5__actions .btn--primary {
+  border: 0;
+  background: linear-gradient(to top, #000, #2d2b2b);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nba5__track span {
+    animation: none;
+  }
+}

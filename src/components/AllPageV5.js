@@ -3,6 +3,7 @@ import { createRail } from "../lib/rail.js";
 import { IconAction } from "./IconActionGrid.js";
 import { IllustrativeGrid } from "./IllustrativeGrid.js";
 import { BENEFITS, ShowcaseTile } from "./ProductShowcase.js";
+import { Button } from "./Button.js";
 import { SectionTitle } from "./SectionTitle.js";
 
 const SERVICES_ROW = [
@@ -13,6 +14,45 @@ const SERVICES_ROW = [
 ];
 
 const gift = `<img src="${asset("all5-gift.png")}" alt="" />`;
+
+/**
+ * Default home state: the "Data Alert" next best action on a grey band, in place of
+ * the special-NBA Claim Rewards hero. Only one of the two shows (red.css).
+ */
+function DataAlert() {
+  const used = 0.6; // share of the daily data used, as drawn in the frame
+  return el(`
+    <section class="all5 nba5" aria-label="Data alert">
+      <div class="nba5__card card-surface">
+        <span class="clip-tag clip-tag--red nba5__tag">
+          <img src="${asset("red-ankle-l.svg")}" alt="" />
+          <span class="clip-tag__text">Data Alert</span>
+          <img src="${asset("red-ankle-r.svg")}" alt="" />
+        </span>
+        <div class="nba__meta">
+          <span class="nba__service">
+            <span class="nba__service-icon"><img src="${asset("nba-service.svg")}" alt="" /></span>
+            Prepaid
+          </span>
+          <span class="nba__number nba5__number">9810131007</span>
+        </div>
+        <div class="nba5__copy">
+          <p class="nba5__title">Daily 2 GB data is about to end</p>
+          <p class="nba5__body">You have used 90% of your data. Buy more data to continue browsing</p>
+        </div>
+        <div class="nba5__meter">
+          <div class="nba5__track" role="progressbar" aria-label="Daily data used" aria-valuemin="0" aria-valuemax="2"
+            aria-valuenow="1.8"><span style="--used: ${used}"></span></div>
+          <p class="nba5__hints"><span>1.8 GB</span><span>2 GB</span></p>
+        </div>
+      </div>
+      <div class="nba__actions nba5__actions">
+        ${Button({ label: "Get Data Loan", variant: "ghost" })}
+        ${Button({ label: "Buy Data", variant: "primary" })}
+      </div>
+    </section>
+  `);
+}
 
 /** Pink "Claim Rewards" hero that the red folder tab runs into, with the benefit tiles on it. */
 function ClaimRewards() {
@@ -118,5 +158,5 @@ function Explore() {
 export function AllPageV5({ products }) {
   const grid = IllustrativeGrid({ title: "Buy Airtel products", link: "View all", items: products });
   grid.classList.add("all5", "products5");
-  return [ClaimRewards(), Recommended(), AddOns(), Services(), Explore(), grid];
+  return [DataAlert(), ClaimRewards(), Recommended(), AddOns(), Services(), Explore(), grid];
 }

@@ -1,4 +1,16 @@
-# Airtel homepage interactions
+# Airtel homepage interactions — Red variant
+
+This branch (`red-variant`) builds the "Red" Figma page on top of V5's top nav: red top-nav icons
+(All, Prepaid, Postpaid, Wi-Fi, Roaming) and two home states, switchable as **V1** and **V2**
+(buttons at the top left on desktop, a pill on phones, or `?v=2`):
+
+- **V1 – Default:** the All tab opens with the "Data Alert" NBA on a grey band, under a blue tab shape.
+- **V2 – Special NBA:** the All tab opens with the Claim Rewards hero, under the red tab shape.
+
+Prepaid opens the Prepaid page in both states. The red styles are in `src/styles/red.css`.
+
+---
+
 
 Web prototype of the "Manage Landing" Figma screen (375 × 812), shown inside an iPhone mockup.
 Plain HTML, CSS and JavaScript modules with no build step. Springs use [Motion](https://motion.dev),
